@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year, 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="fx-canvas"></canvas>
+  <div id="lantern-bg"></div>
+
+  <main class="stage">
+    <!-- Screen 1: Intro -->
+    <section class="screen active" id="screen-1">
+      <p class="eyebrow">A NEW YEAR, A NEW CHAPTER</p>
+      <h1 class="title">Happy New Year,<br /><span class="gold-italic" id="recipient-name">Sakshi</span></h1>
+      <p class="subtitle">I wanted to give you something more timeless than just a text this year.</p>
+      <button class="btn-gold" onclick="startExperience()">Release the Lantern &rarr;</button>
+    </section>
+
+    <!-- Screen 2: Cute & Lovely Lantern Transition -->
+    <section class="screen" id="screen-2">
+      <div class="hero-lantern" id="hero-lantern">
+        <svg viewBox="0 0 120 180" width="128" height="190" class="lantern-svg">
+          <defs>
+            <radialGradient id="lanternGlow" cx="50%" cy="52%" r="55%">
+              <stop offset="0%" stop-color="#fffdf0" />
+              <stop offset="45%" stop-color="#ffd166" />
+              <stop offset="85%" stop-color="#f77f00" />
+              <stop offset="100%" stop-color="#d6491c" />
+            </radialGradient>
+          </defs>
+          <!-- Hanging handle -->
+          <path d="M46 18 Q60 2 74 18" fill="none" stroke="#ffd166" stroke-width="2.5" stroke-linecap="round" />
+          <!-- Top cap -->
+          <rect x="38" y="18" width="44" height="9" rx="4.5" fill="#5c2c16" stroke="#f5b942" stroke-width="1.5" />
+          <!-- Paper body -->
+          <ellipse cx="60" cy="76" rx="42" ry="50" fill="url(#lanternGlow)" />
+          <!-- Delicate vertical ribs -->
+          <ellipse cx="60" cy="76" rx="22" ry="49.5" fill="none" stroke="rgba(160, 60, 15, 0.28)" stroke-width="1.4" />
+          <line x1="60" y1="26" x2="60" y2="126" stroke="rgba(160, 60, 15, 0.22)" stroke-width="1.2" />
+          <!-- Subtle cute heart glow inside -->
+          <path d="M60 88 C60 88 45 77 45 67 C45 61 50 58 55 58 C58 58 60 61 60 61 C60 61 62 58 65 58 C70 58 75 61 75 67 C75 77 60 88 60 88 Z" fill="rgba(255, 250, 225, 0.65)" />
+          <!-- Bottom cap -->
+          <rect x="42" y="123" width="36" height="8" rx="4" fill="#5c2c16" stroke="#f5b942" stroke-width="1.5" />
+          <!-- Silk tassel -->
+          <g class="tassel">
+            <line x1="60" y1="131" x2="60" y2="148" stroke="#f5b942" stroke-width="2" />
+            <circle cx="60" cy="149" r="4" fill="#f5b942" />
+            <path d="M56 152 L53 172 M60 152 L60 175 M64 152 L67 172" stroke="#ff9f1c" stroke-width="2" stroke-linecap="round" />
+          </g>
+        </svg>
+      </div>
+      <p class="subtitle">Watch it carry my wishes for you...</p>
+    </section>
+
+    <!-- Screen 3: Note -->
+    <section class="screen" id="screen-3">
+      <div class="note-card">
+        <h2 class="section-title">A note for you</h2>
+        <p class="note-text" id="typewriter"></p>
+        <p class="signature">&mdash; Bunty</p>
+      </div>
+      <button class="btn-gold hidden" id="note-next" onclick="goToScreen(4)">Pick your bouquets &rarr;</button>
+    </section>
+
+    <!-- Screen 4: Lovely Bouquets -->
+    <section class="screen" id="screen-4">
+      <p class="eyebrow">TAP EACH BOUQUET TO REVEAL A WISH</p>
+      <h2 class="wish-display" id="wish-display">A bouquet of wishes for 2027</h2>
+
+      <div class="bouquets-row" id="bouquets-row">
+        <button class="bouquet-btn" data-wish="Endless success in everything you pursue." data-color="#ffd166" onclick="pickBouquet(this)" aria-label="First bouquet">
+          <svg viewBox="0 0 110 130" width="94" height="112">
+            <!-- Wrapping paper -->
+            <path d="M24 58 L55 118 L86 58 Z" fill="#f3dfc1" stroke="#d4a373" stroke-width="1.5" />
+            <path d="M24 58 Q55 72 86 58" fill="none" stroke="#d4a373" stroke-width="1.5" />
+            <!-- Leaves -->
+            <ellipse cx="32" cy="48" rx="14" ry="7" transform="rotate(-35 32 48)" fill="#52796f" />
+            <ellipse cx="78" cy="48" rx="14" ry="7" transform="rotate(35 78 48)" fill="#52796f" />
+            <ellipse cx="55" cy="30" rx="8" ry="15" fill="#354f52" />
+            <!-- Flowers (Gold / Cream Roses) -->
+            <circle cx="38" cy="44" r="14" fill="#ffd166" />
+            <circle cx="38" cy="44" r="7" fill="#f4a261" opacity="0.65" />
+            <circle cx="72" cy="44" r="14" fill="#ffe6a7" />
+            <circle cx="72" cy="44" r="7" fill="#f4a261" opacity="0.55" />
+            <circle cx="55" cy="32" r="15" fill="#ffbe0b" />
+            <circle cx="55" cy="32" r="7" fill="#fb8500" opacity="0.6" />
+            <circle cx="55" cy="52" r="13" fill="#fff3b0" />
+            <circle cx="55" cy="52" r="6" fill="#ffd166" />
+            <!-- Ribbon bow -->
+            <path d="M44 92 L55 88 L46 100 Z M66 92 L55 88 L64 100 Z" fill="#e07a5f" />
+            <circle cx="55" cy="88" r="4" fill="#c8553d" />
+          </svg>
+          <span>Wish I</span>
+        </button>
+
+        <button class="bouquet-btn" data-wish="Peace, laughter, and calm mornings." data-color="#ff8fa3" onclick="pickBouquet(this)" aria-label="Second bouquet">
+          <svg viewBox="0 0 110 130" width="94" height="112">
+            <path d="M24 58 L55 118 L86 58 Z" fill="#f5e6e8" stroke="#d5a6bd" stroke-width="1.5" />
+            <path d="M24 58 Q55 72 86 58" fill="none" stroke="#d5a6bd" stroke-width="1.5" />
+            <ellipse cx="32" cy="48" rx="14" ry="7" transform="rotate(-35 32 48)" fill="#52796f" />
+            <ellipse cx="78" cy="48" rx="14" ry="7" transform="rotate(35 78 48)" fill="#52796f" />
+            <ellipse cx="55" cy="30" rx="8" ry="15" fill="#354f52" />
+            <!-- Blush Pink Roses -->
+            <circle cx="38" cy="44" r="14" fill="#ff8fa3" />
+            <circle cx="38" cy="44" r="7" fill="#ff4d6d" opacity="0.55" />
+            <circle cx="72" cy="44" r="14" fill="#ffb3c1" />
+            <circle cx="72" cy="44" r="7" fill="#ff4d6d" opacity="0.45" />
+            <circle cx="55" cy="32" r="15" fill="#ff758f" />
+            <circle cx="55" cy="32" r="7" fill="#c9184a" opacity="0.5" />
+            <circle cx="55" cy="52" r="13" fill="#ffe5ec" />
+            <circle cx="55" cy="52" r="6" fill="#ff8fa3" />
+            <path d="M44 92 L55 88 L46 100 Z M66 92 L55 88 L64 100 Z" fill="#c9184a" />
+            <circle cx="55" cy="88" r="4" fill="#a4133c" />
+          </svg>
+          <span>Wish II</span>
+        </button>
+
+        <button class="bouquet-btn" data-wish="Memories we will talk about for years." data-color="#72efdd" onclick="pickBouquet(this)" aria-label="Third bouquet">
+          <svg viewBox="0 0 110 130" width="94" height="112">
+            <path d="M24 58 L55 118 L86 58 Z" fill="#e8e2f8" stroke="#b8b0d6" stroke-width="1.5" />
+            <path d="M24 58 Q55 72 86 58" fill="none" stroke="#b8b0d6" stroke-width="1.5" />
+            <ellipse cx="32" cy="48" rx="14" ry="7" transform="rotate(-35 32 48)" fill="#52796f" />
+            <ellipse cx="78" cy="48" rx="14" ry="7" transform="rotate(35 78 48)" fill="#52796f" />
+            <ellipse cx="55" cy="30" rx="8" ry="15" fill="#354f52" />
+            <!-- Lavender / Teal Blooms -->
+            <circle cx="38" cy="44" r="14" fill="#c77dff" />
+            <circle cx="38" cy="44" r="7" fill="#7b2cbf" opacity="0.55" />
+            <circle cx="72" cy="44" r="14" fill="#90e0ef" />
+            <circle cx="72" cy="44" r="7" fill="#0096c7" opacity="0.45" />
+            <circle cx="55" cy="32" r="15" fill="#e0aaff" />
+            <circle cx="55" cy="32" r="7" fill="#7b2cbf" opacity="0.45" />
+            <circle cx="55" cy="52" r="13" fill="#caf0f8" />
+            <circle cx="55" cy="52" r="6" fill="#72efdd" />
+            <path d="M44 92 L55 88 L46 100 Z M66 92 L55 88 L64 100 Z" fill="#7b2cbf" />
+            <circle cx="55" cy="88" r="4" fill="#5a189a" />
+          </svg>
+          <span>Wish III</span>
+        </button>
+      </div>
+
+      <button class="btn-gold hidden" id="bouquets-next" onclick="goToScreen(5)">See my promises &rarr;</button>
+    </section>
+
+    <!-- Screen 5: Promises (with Fireworks on every click) -->
+    <section class="screen" id="screen-5">
+      <h2 class="section-title">What I promise you<br /><span class="gold-italic">in 2027</span></h2>
+      <div class="promise-card" id="promise-card">
+        <span class="promise-index" id="promise-index">01 / 04</span>
+        <p id="promise-text">Choosing you, every single day</p>
+      </div>
+      <button class="btn-gold" id="promise-btn" onclick="nextPromise()">Next promise &rarr;</button>
+    </section>
+
+    <!-- Screen 6: Realistic Two-Glass Toast -->
+    <section class="screen" id="screen-6">
+      <div class="toast-layout">
+        <div class="toast-copy">
+          <h2 class="section-title left">My first toast of 2027<br /><span class="gold-italic">is to you, Sakshi.</span></h2>
+          <p class="subtitle left">Here is to every laugh, every late-night talk, and every quiet moment waiting for us.</p>
+          <button class="btn-gold" id="toast-btn" onclick="clinkGlasses()">Raise a glass &rarr;</button>
+        </div>
+
+        <div class="glasses-wrap" id="glasses">
+          <!-- Left Champagne Flute -->
+          <svg class="flute flute-left" viewBox="0 0 90 210" width="96" height="220">
+            <defs>
+              <linearGradient id="champagneGold" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fff2b2" stop-opacity="0.9" />
+                <stop offset="100%" stop-color="#e09f3e" stop-opacity="0.75" />
+              </linearGradient>
+            </defs>
+            <path d="M26 24 H64 L58 106 C56 122 34 122 32 106 Z" fill="rgba(255,250,235,0.12)" stroke="#f5d080" stroke-width="2" />
+            <path d="M30 58 H60 L56 104 C54 117 36 117 34 104 Z" fill="url(#champagneGold)" />
+            <!-- Rising bubbles -->
+            <circle class="bubble b1" cx="42" cy="96" r="2" fill="#fffdf0" />
+            <circle class="bubble b2" cx="49" cy="84" r="1.5" fill="#fffdf0" />
+            <circle class="bubble b3" cx="45" cy="70" r="1.8" fill="#fffdf0" />
+            <!-- Glass highlight -->
+            <path d="M34 32 L36 96" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round" />
+            <line x1="45" y1="119" x2="45" y2="188" stroke="#f5d080" stroke-width="3" />
+            <ellipse cx="45" cy="190" rx="22" ry="6" fill="rgba(245,208,128,0.18)" stroke="#f5d080" stroke-width="2.2" />
+          </svg>
+
+          <!-- Clink sparkle burst at center -->
+          <div class="clink-spark" id="clink-spark"></div>
+
+          <!-- Right Champagne Flute -->
+          <svg class="flute flute-right" viewBox="0 0 90 210" width="96" height="220">
+            <path d="M26 24 H64 L58 106 C56 122 34 122 32 106 Z" fill="rgba(255,250,235,0.12)" stroke="#f5d080" stroke-width="2" />
+            <path d="M30 58 H60 L56 104 C54 117 36 117 34 104 Z" fill="url(#champagneGold)" />
+            <circle class="bubble b2" cx="40" cy="92" r="1.7" fill="#fffdf0" />
+            <circle class="bubble b1" cx="48" cy="82" r="2" fill="#fffdf0" />
+            <circle class="bubble b3" cx="43" cy="68" r="1.5" fill="#fffdf0" />
+            <path d="M56 32 L54 96" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round" />
+            <line x1="45" y1="119" x2="45" y2="188" stroke="#f5d080" stroke-width="3" />
+            <ellipse cx="45" cy="190" rx="22" ry="6" fill="rgba(245,208,128,0.18)" stroke="#f5d080" stroke-width="2.2" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 7: Polaroid Memories -->
+    <section class="screen" id="screen-7">
+      <p class="eyebrow">MOMENTS I TREASURE</p>
+      <h2 class="section-title">More of these, <span class="gold-italic">in 2027</span></h2>
+      <div class="polaroid" id="polaroid" onclick="nextMemory()">
+        <div class="polaroid-img" id="polaroid-img">
+          <span class="memory-mark" id="memory-mark">I</span>
+        </div>
+        <p class="polaroid-caption" id="polaroid-caption">Tap to flip through our memories</p>
+      </div>
+      <button class="btn-gold" onclick="goToScreen(8)">One last thing &rarr;</button>
+    </section>
+
+    <!-- Screen 8: Finale + Permanent Wishes & Reviews Wall -->
+    <section class="screen" id="screen-8">
+      <div class="finale-lines" id="finale-lines">
+        <p>Every wish,</p>
+        <p>every promise,</p>
+        <p>every dream,</p>
+        <p>every moment...</p>
+      </div>
+      <div class="finale-reveal hidden" id="finale-reveal">
+        <h1 class="title">You are my 2027.<br /><span class="gold-italic">Wanna be my Love.</span></h1>
+        <p class="subtitle">Wishing you 365 days of warmth, clarity, and joy.</p>
+        <p class="signature center">&mdash; Bunty</p>
+
+        <div class="finale-actions">
+          <button class="btn-gold" onclick="openGuestbook()">Leave a Wish / Review</button>
+          <button class="btn-outline" onclick="location.reload()">Replay</button>
+        </div>
+
+        <!-- Permanent Recorded Wishes Display -->
+        <div class="wishes-wall" id="wishes-wall">
+          <p class="wall-title">Recorded Wishes & Reviews</p>
+          <div class="wishes-list" id="wishes-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Wish / Review Modal (No delete button for visitors) -->
+  <div class="modal-backdrop hidden" id="wish-modal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeGuestbook()" aria-label="Close">&times;</button>
+      <h3 class="section-title modal-title">Leave your wish</h3>
+      <p class="modal-note">Once submitted, your wish is permanently recorded on this page.</p>
+      <form id="wish-form" onsubmit="submitWish(event)">
+        <input type="text" id="wish-name" placeholder="Your name" maxlength="40" required />
+        <textarea id="wish-text" placeholder="Write your New Year wish or review..." rows="4" maxlength="260" required></textarea>
+        <button type="submit" class="btn-gold full-btn">Record Permanently</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
